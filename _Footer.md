@@ -1,1 +1,0 @@
-[0] https://en.wikipedia.org/wiki/Pythagorean_expectation
