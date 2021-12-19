@@ -62,9 +62,9 @@ These results should be located in `./docker-output/reports/pythagorean/` after 
 
 ![Image of predictor scores](./images/pyth_predictors.png)
 
-![Image of a difference from mean plot.]()
+![Image of a difference from mean plot.](./images/pyth_bin.png)
 
-The difference between pythagorean expectations from a period of 160 games seemed to be the most promising predictor. I think that makes intuitive sense: 160 games is roughly the length of a baseball season, so the rolling estimate is long enough to know if a team has had a good or bad season but not too long that it's no longer able to tell if they are improving or declining.
+The difference between pythagorean expectations from a period of 160 games seemed to be the most promising predictor: it's logistic regression scores are good, and there's a clear pattern in the mean response vs bin plot in populous bins. I think this makes intuitive sense: 160 games is roughly the length of a baseball season, so the rolling estimate is long enough to know if a team has had a good or bad season but not too long that it's no longer able to tell if they are improving or declining.
 
 Interestingly, all three versions of the estimate seem to perform similarly, with the simples one being scored the best on-paper. I think this makes sense: the wiki article noted that the other esimates are really only useful in edge cases, which are probably being averaged in a 160 game period.
 
