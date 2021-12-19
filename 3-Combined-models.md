@@ -1,4 +1,4 @@
-# Combined Models (DIPS)
+# Combined Models
 
 My assumption for these combined models are that if Pythagorean expectation, BsE, and DIPS were not correlated, they might be complementary in a model (since they measure general team performance, batting performance, and pitching performance respectively).
 
