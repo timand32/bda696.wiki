@@ -1,5 +1,8 @@
 # Pythagorean Expectation
 
+[0] https://en.wikipedia.org/wiki/Pythagorean_expectation
+Most this section uses the Wiki article as a reference.
+
 [Pythagorean Expectation](https://en.wikipedia.org/wiki/Pythagorean_expectation) is a team baseball metric that tries to estimate how many games a team should win. My assumption was that if it's a decent way to estimate a team's performance over time, comparing a home team's Pythagorean expectation with the away team's would be a predictive feature in a model. The Wikipedia article a few common versions; I've aliased 3 of these as "pyth0", "pyth1", and "pyth2" in my project
 
 ## Equations
@@ -35,14 +38,18 @@ I knew that I would need to figure out runs, runs allowed, and games played for 
 3. The data had home and away teams reported on the same line. Since I wanted a separate entry for each team, I filtered for home team and away team results separately and then unioned them together.
 4. I took the chance to calculate a few other stats that seemed interesting at the time. These were things like if ties, overtime, or mercy rules seemed to have occurred, or if a games ending inexplicably early. I did not try modeling them, mainly because relatively few games fit into most of these categories. Overtime may be interesting for something at some point.
 
-### `windows.sql`
+
+### `prior_game.sql` and `windows.sql`
 
 Team scores for each game was only half of what I needed:
 
 1. I needed to know what games occurred prior to each game.
 2. Ideally, I needed to know this over *several* different periods, as it's not clear what rolling number of games is ideal for each statistic.
 
-My original attempts with stored procedures and prepared statements didn't end up materializing. I ended up making a few different "windows" by making several tables that listed different amounts of previous games (10, 160, 320, and "career" - all prior games). I thought it would simplify things if I just had to calculate several different periods all at once. But this is not an advisable strategy, as things were hard to maintain and extend. If I did this over again, I would have taken time to set up dynamic queries either by taking more time to learn MySQL/MariaDB or by taking the time to automate it with Python or Bash scripts.
+My original attempts with stored procedures and prepared statements didn't end up materializing. 
+
+The solution I stubled into was creating a `prior_game` table which measure how many prior games a team had turing each game. I then ended up making a few different "windows" tables from this by making several tables that listed different amounts of previous games (10, 160, 320, and "career" - all prior games). I thought it would simplify things if I just had to calculate several different periods all at once. But this is not an advisable strategy, as things were hard to maintain and extend. If I did this over again, I would have taken time to set up dynamic queries either by taking more time to learn MySQL/MariaDB or by taking the time to automate it with Python or Bash scripts.
+
 
 ### `pythagorean_expectation.sql`
 
@@ -80,11 +87,13 @@ There was very little correlation between home and away team estimates, however.
 
 ![Image of combination scores](./images/pyth_bf.png)
 
+Home, away seem to have the highest difference when combined. As they also have low correlation, it will probably be worth it to try modeling them together.
+
 ### Models
 
 ![Image of model scores](.images/../images/pyth_models.png)
 
-Not a terrible feature to start with, it looks like.
+Not a terrible start.
 
 After trying 10 runs with 5 different un-tuned estimators, we managed to get averages accuracy about 1% above `home_team_wins`, and with some models not going below 50%.
 
