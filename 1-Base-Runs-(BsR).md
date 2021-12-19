@@ -38,13 +38,13 @@ D = HR
 
 ## Query
 
+### `base_runs.sql`
+
+I calculated this similar to [pythagorean expectation](./0-Pythagorean-expectation.md). I joined stats to a "window" table from a set of team statstics - this time, it was the table `team_batting_counts` from the original database. Most of the stats I needed were on it, but I had to calculate CS (batter caught stealing), SB (stolen bases), and TB (total bases) by adding some counts together. I also ran into a data inconsistency problem with this table: there are no SB nor TB counts recorded. This is possibly the reason for my second stat being off, as I'll mention later.
 ## Results
 
 These results should be located in `./docker-output/reports/bsr/` after fully running the docker-compose app.
 
-### `base_runs.sql`
-
-I calculated this similar to [pythagorean expectation](./0-Pythagorean-expectation.md). I joined stats to a "window" table from a set of team statstics - this time, it was the table `team_batting_counts` from the original database. Most of the stats I needed were on it, but I had to calculate CS (batter caught stealing), SB (stolen bases), and TB (total bases) by adding some counts together. I also ran into a data inconsistency problem with this table: there are no SB nor TB counts recorded. This is possibly the reason for my second stat being off, as I'll mention later.
 ### Predictors
 
 ![Image of predictor scores](./images/bsr_predictors.png)
