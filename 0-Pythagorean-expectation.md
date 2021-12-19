@@ -48,7 +48,7 @@ My original attempts with stored procedures and prepared statements didn't end u
 
 This is the file where the business of actually calculating this statistic was done. It mainly involved joining. I used two tables to look up rolling R and RA and another to calculate the estimates, but I really could have just used a subquery with one table. Each one looked similar to the equation below,
 
-`(POWER(h_r, 2.00) / (POWER(h_r,2.00) + POWER(h_ra,2.00)))` AS home_pyth0,
+`(POWER(h_r, 2.00) / (POWER(h_r,2.00) + POWER(h_ra,2.00))) AS home_pyth0`,
 
 just with different exponents or using a_r and a_ra (away team stats).
 
