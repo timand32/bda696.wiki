@@ -60,21 +60,42 @@ These results should be located in `./docker-output/reports/pythagorean/` after 
 
 ### Predictors
 
-![Image of predictor scores]()
+![Image of predictor scores](./images/pyth_predictors.png)
+
+![Image of a difference from mean plot.]()
+
+The difference between pythagorean expectations from a period of 160 games seemed to be the most promising predictor. I think that makes intuitive sense: 160 games is roughly the length of a baseball season, so the rolling estimate is long enough to know if a team has had a good or bad season but not too long that it's no longer able to tell if they are improving or declining.
+
+Interestingly, all three versions of the estimate seem to perform similarly, with the simples one being scored the best on-paper. I think this makes sense: the wiki article noted that the other esimates are really only useful in edge cases, which are probably being averaged in a 160 game period.
 
 ### Correlations
 
-![Image of correlation scores]()
+![Image of correlation scores](./images/pyth_corr.png)
+
+Unsurprisingly, there are a lot of correlations. Most of these estimates are meant to capture the same information. There's slightly less correlation between the really short periods and really long periods, but still higher than we'd like to use. I was dissapointed, because I though combining long and short periods would have been interesting to combine.
+
+There was very little correlation between home and away team estimates, however. I kept this in mind for later when I tried adding predictors to models.
 
 ### Combinations
 
-![Image of combination scores]()
+![Image of combination scores](./images/pyth_bf.png)
 
 ### Models
 
-![Image of model scores]()
+![Image of model scores](.images/../images/pyth_models.png)
 
-![Image of a confusion matrix]()
-![Image of a confusion matrix]()
-![Image of a confusion matrix]()
+Not a terrible feature to start with, it looks like.
 
+After trying 10 runs with 5 different un-tuned estimators, we managed to get averages accuracy about 1% above `home_team_wins`, and with some models not going below 50%.
+
+Combining home and away in a model seemed to help certain estimators, but be pretty similar to a simple difference in others.
+
+Some models seem eager to try predicting `home_team_wins`=0, but were unfortunately bad at it:
+
+![Image of a confusion matrix](./images/pyth_nb_cf.png)
+
+Others seem to get about have of each class right and wrong.
+
+![Image of a confusion matrix](./images/pyth_log_cf.png)
+
+Note that these confusion plots are saved in the /plots/ folder of /reports/pythagorean/.
