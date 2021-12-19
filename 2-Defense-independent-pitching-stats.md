@@ -3,7 +3,7 @@
 [2] https://en.wikipedia.org/wiki/Defense_independent_pitching_statistics
 Again, most of this section uses the Wiki article as a reference.
 
-[Defense-independent pitching statistics](https://en.wikipedia.org/wiki/Pythagorean_expectation) are metrics that try to measure pitchers in isolation. My assumption is that if pitchers are the most valuable individual players on a team, using a state that isolates them would be predictive.
+[Defense-independent pitching statistics](https://en.wikipedia.org/wiki/Pythagorean_expectation) are metrics that try to measure pitchers in isolation. My assumption was that if pitchers are the most valuable individual players on a team, using a state that isolates them would be predictive.
 
 ## Equation
 
