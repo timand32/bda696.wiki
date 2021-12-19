@@ -8,15 +8,23 @@ I tried throwing the following combinations at the wall:
 
 1. ["simple_ratio_roll160","dice_diff_sp_roll160","pyth1_diff_roll160",]
 
-This
+These were the best individual performers in their own groups.
 
 2. ["simple_ratio_roll160","home_dice_sp_roll160","away_dice_sp_roll160","pyth1_diff_roll160",]
 
+This is trying to see if we can make home/away DICE models a thing, rather than just using the difference or a ratio.
+
 3. ["simple_ratio_roll160", "home_dice_sp_roll160", "away_dice_sp_roll160", "home_pyth2_roll160", "away_pyth2_roll320",]
+
+This is trying harder to see if we can make home/away models a thing.
 
 4. ["home_dice_sp_roll160","away_dice_sp_roll160","pyth1_diff_roll160",]
 
+This tries to see if BsE was holding the models back.
+
 5. ["home_dice_sp_roll160","away_dice_sp_roll160","home_pyth2_roll160","away_pyth2_roll320",]
+
+This one is *really* trying to see if these models can make home and away stats work out.
 
 ## Results
 
